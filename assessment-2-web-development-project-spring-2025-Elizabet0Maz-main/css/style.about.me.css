@@ -1,0 +1,230 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+} /*Removing the default padding and margin.*/
+
+/* Custom Variables. */
+:root{
+    --index: calc(1vw + 1vh);
+    --gap: calc(var(--index) * 3);
+    --colour-header: #f4efec;
+    --colour-text: #cdc6c3;
+   }
+
+/* Connecting two types of fonts. */
+@font-face {
+    font-family: raleway-c;
+    src: url(../fonts/raleway-regular.woff2); /* Connecting Font from File "fonts". */
+}
+@font-face {
+    font-family: outfit-c;
+    src: url(../fonts/outfit-regular.woff2);
+}
+/* Setting Font Family for headers. */
+h1, h2, h3, h4, h5, h6 {
+    font-family: outfit-c;
+}
+
+.content, .dragon, .container, .paintings > * {
+will-change: transform;
+}
+
+/* Setting style of the body. */
+body{
+    background-image: url(../Images/bg.jpg); /* Adding background image instead of making background solid*/
+    background-size: 50px; /* Makes Background image size smaller*/
+    color: #fafafa; /* Setting Colour of the text*/
+    font-family: raleway-c;
+    overflow-x: hidden;
+}
+
+/* Setting the size of the main image. */
+.Hero {
+    width: calc( var(--index) * 100); /*Calculates width using variable in order to keep aspect ratio*/
+    position:absolute;
+    right: -5vw;
+    top: -20vh;
+    z-index: -1;
+}
+
+/* Setting size of the top block. */
+.main-header {
+    height: 100vh;
+}
+
+
+/* Setting padding of the container. */
+.container {
+    padding: 0 7vw;
+}
+
+/* Setting Parameters for the title of the page. */
+.title {
+    font-size: calc(var(--index) * 6); /* Calculating by means of multipilcation and using variable index for that. */
+    position: absolute;
+    right: 5vw;
+    bottom: 10vh;
+}
+ /*Styles gallery class*/
+.gallery {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: calc(var(--index) * 8) 0;
+}
+
+/*Sets parameters for an image and adds soft glowing boarders*/
+.painting__item {
+    max-width: calc(var(--index) * 37);
+    max-height: 180vh;
+    margin-bottom: var(--gap);
+    margin-top: var(--gap);
+    margin-left: 3vw;
+    border: 5px solid #fff;
+    border-radius: 10px;
+    box-shadow: 
+        0 0 10px #fff,
+        0 0 20px #fff,       
+        0 0 30px #ffffff,
+        0 0 40px #ffffff;
+    transition: box-shadow 0.3s ease;
+}
+
+/*Styles Image class in order to keep image in the center with soft glowing boarder*/
+.Image {
+    display: block; /* makes image behave as a block element */
+    max-width: calc(var(--index) * 37);
+    max-height: 180vh;
+    margin: var(--gap) auto; 
+    border: 5px solid #fff;
+    border-radius: 10px;
+    box-shadow: 
+        0 0 10px #fff,
+        0 0 20px #fff,
+        0 0 30px #ffffff,
+        0 0 40px #ffffff;
+    transition: box-shadow 0.3s ease;
+}
+
+/*styles class glow-line,  glowing line is added between content*/
+.glow-line {
+    height: 0.01vh;
+    width: 80vw;
+    margin: 4vh auto;
+    background: rgb(138, 137, 137);
+    box-shadow:
+        0 0 0.5vh #aeaeae,
+        0 0 1vh #a1a1a1,
+        0 0 1.5vh #a9a9a9;
+    border: none;
+    border-radius: 100px;
+}
+/*styles class text-block*/
+.text-block {
+    color: var(--colour-text); /*uses variables to determine colour of the text*/
+    position: relative;
+}
+/*styles the header*/
+.text-block__header {
+    font-size: 3rem;
+    line-height: 2.4rem;
+    color: var(--colour-header); /*uses variables to determine colour of the header*/
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/*styles the paragraph*/
+.text-block__paragraph {
+    line-height: 1.75rem;
+    font-size: 1.5rem;
+}
+
+/*styles the link to act like a button*/
+.back-home {
+    position: fixed;
+    bottom: 3vh;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1vh 3vw;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #fff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-family: outfit-c;
+    font-size: 5vh;
+    box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+    transition: all 0.3s ease;
+}
+
+/*the button changes style when hovered over*/
+.back-home:hover {
+    background-color: #fff;
+    color: #000;
+    box-shadow: 0 0 20px #fff;
+}
+
+/*Makes 3 images in horizontal row*/
+.art-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: var(--gap) /* Uses variable gap to add a gap*/
+}
+
+/*Styles everything in Art__item*/
+.Art__item {
+  max-width: 300px;
+  text-align: center;
+  border: 4px solid white;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; 
+}
+
+/*Styles the images inside the Art__item*/
+.Art__item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px; 
+  transition: filter 0.3s ease;
+}
+
+/*Changes the scale once hovered over*/
+.Art__item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #fff;
+}
+/*effects the stule when hovered over in order to make text pop out and centrally aligned*/
+.hover-text-block {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+/*adds filter to the images to make text appear clear*/
+.Art__item:hover img {
+  filter: brightness(70%);
+}
+/*allows text to appear*/
+.Art__item:hover .hover-text-block {
+  opacity: 1;
+}
+
+
+
+  
